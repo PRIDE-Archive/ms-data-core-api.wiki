@@ -1,0 +1,1 @@
+This is the general design and Arquitecture of the library
