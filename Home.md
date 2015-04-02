@@ -4,3 +4,7 @@ The ms-data-core-api is a modular and open-source library aimed to develop compu
 
 The library contains readers of three of the most used Proteomics Standards Initiative standard file formats 
 ([mzML](www.psidev.info/mzml_1_0_0), [mzIdentML](www.psidev.info/mzidentml) and [mzTab](http://www.psidev.info/mztab)). In addition to mzML, it also supports the other most commonly used mass spectra formats: dta, ms2, mgf, pkl, apl (text-based), mzXML and mzData (XML-based).
+
+Some links:
+ - Issues
+ - JavaDoc
