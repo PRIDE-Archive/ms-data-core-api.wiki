@@ -1,4 +1,4 @@
-The List of File formats suported by the library:
+The List of File formats supported by the library:
 
 | Type Formats             | File Formats | Available Information                | Library Reader |
 |--------------------------|--------------|--------------------------------------|-----------------------|
@@ -7,12 +7,6 @@ The List of File formats suported by the library:
 |                          |   (mgf, ms2, dta, pkl, apl)| spectra                |   jmzReader           |                      
 |                          |              |                                      |                       |                
 | Identification Files     |  mzIdentML   | metadata, identification             |    jmzIdentML         |                
-|                          |              |                   |                  |                       |
-| Quantitation Files       |  PRIDE XML   | metadata, ident., quant., spectra    |    pride-jaxb         |                |
-|                          |              |                   |                       |                |
-|                          |              |                   |                       |                |
-|                          |              |                   |                       |                |
-|                          |              |                   |                       |                |
-|                          |              |                   |                       |                |
-|                          |              |                   |                       |                |
-|                          |              |                   |                       |                |	
+|                          |              |                                      |                       |               
+| Quantitation Files       |  PRIDE XML   | metadata, ident., quant., spectra    |    pride-jaxb         |                
+|                          |  mzta        | metadata, ident., quant.,            |    jmzTab             |    
