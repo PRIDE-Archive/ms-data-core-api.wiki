@@ -9,4 +9,4 @@ The List of File formats supported by the library:
 | Identification Files     |  mzIdentML   | metadata, identification             |    jmzIdentML         |                
 |                          |              |                                      |                       |               
 | Quantitation Files       |  PRIDE XML   | metadata, ident., quant., spectra    |    pride-jaxb         |                
-|                          |  mzta        | metadata, ident., quant.,            |    jmzTab             |    
+|                          |  mztab       | metadata, ident., quant.,            |    jmzTab             |    
