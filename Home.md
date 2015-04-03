@@ -7,4 +7,4 @@ The library contains readers of three of the most used Proteomics Standards Init
 
 Some links:
  - Issues
- - JavaDoc
+ - [JavaDoc](http://pride-utilities.github.io/ms-data-core-api/javaDoc/)
