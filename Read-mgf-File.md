@@ -1,4 +1,4 @@
-``java
+```java
 
 /**  Retrieve all the spectra frm the mgf**/
 
@@ -10,4 +10,4 @@ for(Comparable id: peakController.getSpectrumIds()){
            System.out.println("Spectrum id: " + id + " Number of Peaks: " + spectrum.getMassIntensityMap().length);
 }
 
-``
+```
