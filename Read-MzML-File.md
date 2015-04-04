@@ -16,33 +16,25 @@ List<Software> softwares = mzMLController.getSoftwares();
 /** Retrieve Dta Processing steps **/
 List<DataProcessing> dataProcessings = mzMLController.getDataProcessings();
         
-  
-        List<Comparable> ids = new ArrayList<Comparable>(mzMLController.getSpectrumIds());
-        assertTrue("There should be four Spectras", ids.size()==4);
-        assertTrue("The id of the first spectra should be", ids.contains("scan=19"));
-        assertTrue("The id of the Four spectra should be", ids.contains("sample=1 period=1 cycle=22 experiment=1"));
-    }
+/** Retrieve all the MS sptra **/ 
+List<Comparable> ids = new ArrayList<Comparable>(mzMLController.getSpectrumIds());
 
-    @Test
-    public void testGetSpectrumById() throws Exception {
-        Spectrum spectrum = mzMLController.getSpectrumById("scan=20");
-        assertTrue("The id of the spectra should be", spectrum.getId().equals("scan=20"));
-        assertEquals("CvTerm Scan List Scan Windows", spectrum.getScanList().getScans().get(0).getScanWindows().get(0).getCvParams().get(0).getName(),"scan window lower limit");
-    }
+for(Comparable id: ids){
+    Spectrum spectrum = mzMLController.getSpectrumById(id);
+    /** Print number of Peaks **/
+    int numberOfPeaks = spectrum.getMassIntensityMap().length;
+    System.out.println(numberOfPeaks);
+}       
 
-    @Test
-    public void testGetChromatogramIds() throws Exception {
-        List<Comparable> ids = new ArrayList<Comparable>(mzMLController.getChromatogramIds());
-        assertTrue("There should be four Chromatograms", ids.size()==2);
-        assertTrue("The id of the first spectra should be", ids.contains("tic"));
-        assertTrue("The id of the Four spectra should be", ids.contains("sic"));
-    }
+/** Retrieve all the Chromatograms **/    
 
-    @Test
-    public void testGetChromatogramById() throws Exception {
-        Chromatogram chromatogram = mzMLController.getChromatogramById("tic");
-        assertTrue("The id of the chromatogram should be", chromatogram.getId().equals("tic"));
-        assertEquals("CvTerm Scan List Scan Windows", chromatogram.getBinaryDataArrays().get(0).getDataProcessing().getProcessingMethods().get(0).getCvParams().get(0).getName(),"Conversion to mzML");
-        mzMLController.close();
-    }
+ids = new ArrayList<Comparable>(mzMLController.getChromatogramIds());
+
+for(Comparable id: ids){
+    Chromatogram chromatogram = mzMLController.getChromatogramById("id");
+    /** Print number of Peaks **/
+    int numberOfPeaks = chromatogram.getTimeArray().getDoubleArray().length;
+    System.out.println(numberOfPeaks);
+}       
+    
 ``
