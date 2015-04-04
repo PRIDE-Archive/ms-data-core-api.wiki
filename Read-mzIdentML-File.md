@@ -19,7 +19,13 @@ for(Comparable id: mzIdentMlController.getSpectrumIds()){
            System.out.println("Spectrum id: " + id + " Number of Peaks: " + spectrum.getMassIntensityMap().length);
 }
 
-/** Read the protein identifications **/
+/** Print Peptide sequence for all Peptides for every protein identification **/
 
+Collection<Comparable> proteinIds = mzIdentMlController.getProteinIds();
+for(Comparable proteinID: proteinIds){
+     Collection<Comparable> peptideIds = mzIdentMlController.getPeptideIds(proteinID);
+     for(Comparable peptideId: peptideIds)
+  System.out.println(mzIdentMlController.getPeptideSequence(proteinID,peptideId));
+}
 
 ```
