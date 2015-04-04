@@ -1,63 +1,22 @@
 Example of Reading and mzML file:
 
 ```java
-        MzMLControllerImpl mzMLController = new MzMLControllerImpl(inputFile);
-        ExperimentMetaData metada = mzMLController.getExperimentMetaData();
-        assertTrue("mzML file ID should always be", metada.getId().toString().equalsIgnoreCase("urn:lsid:psidev.info:mzML.instanceDocuments.tiny.pwiz"));
-        assertTrue("mzML file Version should always be", metada.getVersion().equalsIgnoreCase("1.1.0"));
-    }
 
-    @Test
-    public void testGetFileDescription() throws Exception {
-        ExperimentMetaData metada = mzMLController.getExperimentMetaData();
-        assertTrue("mzML file Content should be", metada.getFileContent().getCvParams().get(0).getName().equalsIgnoreCase("MSn spectrum"));
-        assertTrue("mzML file Content should be", metada.getFileContent().getCvParams().get(1).getName().equalsIgnoreCase("centroid spectrum"));
-    }
+MzMLControllerImpl mzMLController = new MzMLControllerImpl(inputFile);
 
-    @Test
-    public void testGetSamples() throws Exception {
-        List<Sample> samples = mzMLController.getSamples();
-        assertTrue("There should be only one sample", samples.size() == 1);
-        assertEquals("Sample ID should always be sample1", samples.get(0).getId(), "_x0032_0090101_x0020_-_x0020_Sample_x0020_1");
-        assertEquals("Sample cv param should be lung", samples.get(0).getName(), "Sample 1");
-    }
+/** Retrieve the file metadata including contacts File Description, etc**/
+ExperimentMetaData metada = mzMLController.getExperimentMetaData();
 
-    @Test
-    public void testGetSoftware() throws Exception {
-        List<Software> softwares = mzMLController.getSoftwares();
-        assertTrue("There should be only three softwares", softwares.size() == 3);
-        assertEquals("Software Name should always be software1", softwares.get(0).getId(), "Bioworks");
-        assertEquals("Software Name should always be software2", softwares.get(1).getId(), "pwiz");
-        assertEquals("Software version should always be software3", softwares.get(2).getVersion(), "2.0.5");
-    }
+/** Retrieve the Sample information **/
+List<Sample> samples = mzMLController.getSamples();
 
-    @Test
-    public void testGetScanSettings() throws Exception {
-       List<ScanSetting> scanSettings = mzMLController.getScanSettings();
-       assertTrue("There should be only one ScanSetting", scanSettings.size() == 1);
-       assertEquals("ScanSetting ID should be always Scanning 1", scanSettings.get(0).getId(), "tiny_x0020_scan_x0020_settings");
-       assertTrue("Number of Source Files for ScanSetting should always one", scanSettings.get(0).getSourceFile().size() == 1);
-    }
+/** Retrieve the List of Softwares used to generate the file**/
+List<Software> softwares = mzMLController.getSoftwares();
 
-    @Test
-    public void testGetInstrumentConfigurations() throws Exception {
-        List<InstrumentConfiguration> instrumentConfigurations = mzMLController.getInstrumentConfigurations();
-        assertTrue("There should be only one InstrumentConfiguration", instrumentConfigurations.size() ==1);
-        assertEquals("The software used should be", instrumentConfigurations.get(0).getSoftware().getId(),"CompassXtract");
-        assertTrue("The source used should be", instrumentConfigurations.get(0).getSource().get(0).getOrder() == 1);
-    }
-
-    @Test
-    public void testGetDataProcessings() throws Exception {
-        List<DataProcessing> dataProcessings = mzMLController.getDataProcessings();
-        assertTrue("There should be only two DataProcessing Objects", dataProcessings.size()==2);
-        assertEquals("The software used one Procesing Step is", dataProcessings.get(0).getProcessingMethods().get(0).getSoftware().getId(),"CompassXtract");
-        assertEquals("CvParams associated with the second Processing Object is", dataProcessings.get(1).getProcessingMethods().get(0).getCvParams().get(0).getName(),"Conversion to mzML");
-
-    }
-
-    @Test
-    public void testGetSpectrumIds() throws Exception {
+/** Retrieve Dta Processing steps **/
+List<DataProcessing> dataProcessings = mzMLController.getDataProcessings();
+        
+  
         List<Comparable> ids = new ArrayList<Comparable>(mzMLController.getSpectrumIds());
         assertTrue("There should be four Spectras", ids.size()==4);
         assertTrue("The id of the first spectra should be", ids.contains("scan=19"));
